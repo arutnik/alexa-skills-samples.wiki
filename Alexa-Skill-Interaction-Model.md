@@ -68,4 +68,50 @@ For more information on setting up the Intent Schema, Slots and Sample Utterance
 
 ## Handle Context or Follow - up
 
+Some custom skills will only require the User to say one thing, which leads the Skill to do something, then acknowledge, which ends the conversation. More complicated skills will require a conversational interface where the skill needs to ask follow-up questions. The interaction model **does not** provide any way to specify which Intents make sense / are enabled based on the conversation scenario. It is a requirement of the skill **implementation** to recognize when a recognized intent doesn't make sense in the context and direct the user to clarify.
+
+Here's an example from the Amazon hello-world skills sample. The HistoryBuff skill will ask for a date in hirstory and tell the User what events happened on that day in history. It asks the User if they want to go to the next day and the User can either confirm to go to the next day, or stop. The Sample utterances look like this:
+
+	GetFirstEventIntent get events for {day}
+	GetFirstEventIntent give me events for {day}
+	GetFirstEventIntent what happened on {day}
+	GetFirstEventIntent what happened
+	GetFirstEventIntent {day}
+
+	GetNextEventIntent yes
+	GetNextEventIntent yup
+	GetNextEventIntent sure
+	GetNextEventIntent yes please
+
+	AMAZON.StopIntent no
+	AMAZON.StopIntent nope
+	AMAZON.StopIntent no thanks
+	AMAZON.StopIntent no thank you
+
+You might wonder what happens when a user opens the skill for the first time and just says 'yes'. As stated, the interaction model does not control which Intents are enabled based on context. All Intents are always enabled. So the skill implementation will receive the GetNextEventIntent and it will need to recognize that no date has been given yet, and send a response like 'History buff works by getting events for one date, which date would you like to hear about?'.
+
+The details of how this works is explained in [Implementing Alexa Skill Handlers](Implementing Alexa Skill Handlers)
+
 ## Best Practices - Handling Built-in Intents
+
+Where possible, you should support handling Amazon's built-in intents such as 'AMAZON.YesIntent', 'AMAZON.StartOverIntent'. It provides several advantages:
+
+* You don't have to (but you can for clarity) put any sample utterances for built-in intents
+* You gain access to Amazon's robust and ever-improving recognition of these standard intents
+* You don't need to worry about localization for these utterances
+* Users will have an easier time with your skill since it will respond to commonplace phrases they use in other skills.
+
+It's easy to add support for a built-in intent. Just add one to the Intent Schema:
+
+	{
+		{
+		  "intent": "AMAZON.HelpIntent"
+		},
+		{
+		  "intent": "AMAZON.StopIntent"
+		},
+		{
+		  "intent": "AMAZON.CancelIntent"
+		}
+	  ]
+	}
