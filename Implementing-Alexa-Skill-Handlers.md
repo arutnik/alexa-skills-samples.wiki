@@ -8,7 +8,16 @@ As shown in the root README, all the logic that powers an Alexa custom skill liv
 * A server hosted on whatever you want that contains an endpoint that is implemented using the Alexa SDK to help handle responses
 * A server hosted on whatever you want that contains an endpoint that complies with the ASK JSON Request/Response Schema
 
+### AWS Lambda function with SDK
+
+This is very easy to set up because:
+* You don't need to worry about setting up a whole web server framework just for one endpoint
+* You can hook up your lambda function with the Alexa developer console directly, no need to know the public URL.
+
+### Custom Hosted Solution with SDK
+
+You can host a web service on your own terms. As long as your exposed endpoint to Alexa parses requests and the Alexa SDK for your chosen programming language and creates responses with it everything should work.
 
 ### Custom Hosted Solution with No SDK
 
-If you choose to host a custom server that does not use the SDK to parse requests and generate responses, your API endpoint will need to comply with the Custom Skill JSON Interface (JSON Interface)[https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/alexa-skills-kit-interface-reference]
+If you choose to host a custom server that does not use the SDK to parse requests and generate responses, your API endpoint will need to comply with the Custom Skill JSON Interface [JSON Interface](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/alexa-skills-kit-interface-reference)
