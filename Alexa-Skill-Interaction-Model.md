@@ -42,6 +42,15 @@ Notice that an Intent may have no slots, slots of a built-in Amazon type, or fro
 	Quacking Duck
 	Rooster
 
+Note that you don't need to define a list of inputs for Amazon's build-in slot types. Also, there may be situations where you don't know all the possible things a User could ask for up front, such as trying to play a movie. In this case you can use the special slot type "LITERAL" which will cause the full unconverted text to be sent to your skill. Using the LITERAL slot type requires passing some examples in the sample utterance such as 
+
+	WatchVideo play Season {SeasonNum} Episode {EpisodeNum} of {Shawshank Redemption|MediaName}
+	WatchVideo play Season {SeasonNum} Episode {EpisodeNum} of {The Dark Knight|MediaName}
+	WatchVideo play Season {SeasonNum} Episode {EpisodeNum} of {The Walking Dead|MediaName}
+	WatchVideo play Season {SeasonNum} Episode {EpisodeNum} of {sherlock|MediaName}
+
+See this page for more guideliens about using LITERAL [https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/alexa-skills-kit-interaction-model-reference#LITERAL Slot Type Reference](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/alexa-skills-kit-interaction-model-reference#LITERAL Slot Type Reference)
+
 ### Sample Utterances
 
 The Sample Utterances file is used by Alexa to map things that a User says onto one of your specific Intents. 
