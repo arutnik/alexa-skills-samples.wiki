@@ -41,4 +41,4 @@ _Launch Requests_ occur when a User opens your app without a specific Intent. Th
 _Intent Requests_ occur when Alexa recognizes one of your Intents. Your speechlet is given the name of the Intent it recognized and the values of each slot in the intent.
 
 
-_Session End Requests_ 
+_Session End Requests_ occur when one of your responses include the the 'shouldEndSession' flag. Your skill does not get to return a spoken response here, it only receives this request so it can do any clean up for the session.
