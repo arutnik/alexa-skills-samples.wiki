@@ -61,7 +61,7 @@ _Tell_ responses indicate that the skill has acknowledged the User's request and
 ### Handling State and Context
 
 To be able to implement conversational interfaces and potentially customize responses based on the User, you need to be able to access the **context** of the request. Fortunately, the SDK provides two important pieces of information in each request sent to your Speechlet:
-* The _Session_ object which can contain lightweigth state
+* The _Session_ object which can contain lightweight state
 * The _User_ object
 
 
