@@ -42,3 +42,17 @@ _Intent Requests_ occur when Alexa recognizes one of your Intents. Your speechle
 
 
 _Session End Requests_ occur when one of your responses include the the 'shouldEndSession' flag. Your skill does not get to return a spoken response here, it only receives this request so it can do any clean up for the session.
+
+### Types of Responses
+
+The SDK provides two classifications of responses - _Ask_ responses and _Tell_ responses.
+
+
+_Ask_ responses indicate that the skill is asking the user a follow up question and expects a response. They can be created with (Java: (https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/javadocs/alexa-skills-kit-java-library-reference)[SpeechletResponse.newAskResponse]) It contains these parts:
+* OutputSpeech - the speech text that will be spoken to the User to provoke a response
+* Reprompt - the speech text to be spoken to the User in the event that their response could not be mapped to an appropriate Intent
+* Card - the information that will be displayed in the Alexa companion app (optional)
+
+_Tell_ responses indicate that the skill has acknowledged the User's request and that no follow up information is needed. It automatically set the shouldEndSession flag to true. They can be created with (Java: (https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/javadocs/alexa-skills-kit-java-library-reference)[SpeechletResponse.newTellResponse]) It contains these parts:
+* OutputSpeech - the speech text that will be spoken to the User.
+* Card - the information that will be displayed in the Alexa companion app (optional)
