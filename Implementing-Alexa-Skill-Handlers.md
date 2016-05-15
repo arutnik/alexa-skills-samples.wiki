@@ -1,0 +1,1 @@
+This page describes how to implement the server side logic that accepts recognized requests from alexa and returns back responses for Alexa to speak to the user.
