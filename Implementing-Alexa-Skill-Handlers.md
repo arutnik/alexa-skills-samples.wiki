@@ -24,7 +24,7 @@ If you choose to host a custom server that does not use the SDK to parse request
 
 ## Structure of a Speechlet Requests and Responses
 
-The best way to understand how the Speechlet classes work is to read the samples in the (https://github.com/amzn/alexa-skills-kit-java/tree/master/samples/src/main/java/helloworld)[Hello World Sample] from Amazon. This guide aims to simply explain some high level concepts of Speechlet classes written using the Alexa SDK.
+The best way to understand how the Speechlet classes work is to read the samples in the [Hello World Sample](https://github.com/amzn/alexa-skills-kit-java/tree/master/samples/src/main/java/helloworld) from Amazon. This guide aims to simply explain some high level concepts of Speechlet classes written using the Alexa SDK.
 
 ### Types of Requests
 
@@ -48,11 +48,11 @@ _Session End Requests_ occur when one of your responses include the the 'shouldE
 The SDK provides two classifications of responses - _Ask_ responses and _Tell_ responses.
 
 
-_Ask_ responses indicate that the skill is asking the user a follow up question and expects a response. They can be created with (Java: (https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/javadocs/alexa-skills-kit-java-library-reference)[SpeechletResponse.newAskResponse]) It contains these parts:
+_Ask_ responses indicate that the skill is asking the user a follow up question and expects a response. They can be created with (Java: [SpeechletResponse.newAskResponse](https://developer.amazon.com/public/binaries/content/assets/javadoc/ask-java-library-3/com/amazon/speech/speechlet/speechletresponse.html#method_summary)) It contains these parts:
 * OutputSpeech - the speech text that will be spoken to the User to provoke a response
 * Reprompt - the speech text to be spoken to the User in the event that their response could not be mapped to an appropriate Intent
 * Card - the information that will be displayed in the Alexa companion app (optional)
 
-_Tell_ responses indicate that the skill has acknowledged the User's request and that no follow up information is needed. It automatically set the shouldEndSession flag to true. They can be created with (Java: (https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/javadocs/alexa-skills-kit-java-library-reference)[SpeechletResponse.newTellResponse]) It contains these parts:
+_Tell_ responses indicate that the skill has acknowledged the User's request and that no follow up information is needed. It automatically set the shouldEndSession flag to true. They can be created with (Java: [SpeechletResponse.newTellResponse](https://developer.amazon.com/public/binaries/content/assets/javadoc/ask-java-library-3/com/amazon/speech/speechlet/speechletresponse.html#method_summary)) It contains these parts:
 * OutputSpeech - the speech text that will be spoken to the User.
 * Card - the information that will be displayed in the Alexa companion app (optional)
