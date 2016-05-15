@@ -7,7 +7,7 @@ All of the things you can say to your Alexa Skill must boil down to a specific _
 
 ### Intent Schema
 
-This is a JSON file that names all of the Intents for your skill and any _Slots_ each Intent may have. _Slots_ allow you to separate the structure of your utterance from the data-driven parts of it. For example, you may want a skill that can respond to 'Set an alarm at 3pm' but you wouldn't want to have to define every possible time. So we can put a _Slot_ of type 'Time'. The structure might look like this:
+This is a JSON file that names all of the Intents for your skill and any _Slots_ each Intent may have. _Slots_ allow you to separate the structure of your utterance from the data-driven parts of it. You can think of them as an argument to your Intent. For example, you may want a skill that can respond to 'Set an alarm at 3pm' but you wouldn't want to have to define every possible time. So we can put a _Slot_ of type 'Time'. The structure might look like this:
 
 	{
 	  "intents": [
@@ -15,7 +15,7 @@ This is a JSON file that names all of the Intents for your skill and any _Slots_
 		  "intent": "SetAlarm",
 		  "slots": [
 			{
-			  "name": "time",
+			  "name": "Time",
 			  "type": "AMAZON.TIME"
 			}
 		  ]
@@ -24,7 +24,7 @@ This is a JSON file that names all of the Intents for your skill and any _Slots_
 		  "intent": "SetAlarmRingTone",
 		  "slots": [
 			{
-			  "name": "time",
+			  "name": "RingTone",
 			  "type": "MyRingtone"
 			}
 		  ]
@@ -44,7 +44,19 @@ Notice that an Intent may have no slots, slots of a built-in Amazon type, or fro
 
 ### Sample Utterances
 
+The Sample Utterances file is used by Alexa to map things that a User says onto one of your specific Intents. 
+
+Each line has the name of the Intent on the left and the spoken phrase on the right, separated by tabs or spaces:
+
+	SetAlarm set alarm for {Time}
+	SetAlarm wake me up at {Time}
+	SetAlarmRingTone wake me up with {RingTone}
+	GetLuckyNumbers what are my lucky numbers today?
+
+Setting up this file is very difficult and requires a lot of experimentation and tuning. But in general, the more sample speeches you have for a given Intent, the easier it will be for Alexa to recognize it.
 
 For more information on setting up the Intent Schema, Slots and Sample Utterances, please see [https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/defining-the-voice-interface](https://developer.amazon.com/public/solutions/alexa/alexa-skills-kit/docs/defining-the-voice-interface)
 
 ## Handle Context or Follow - up
+
+## Best Practices - Handling Built-in Intents
